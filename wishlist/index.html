@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wishlist  Монитор желаний</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Основные стили -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-light">
+  <div class="app-container">
+    <div class="header">
+      <div class="logo">
+        <h1><i class="fas fa-star-of-life"></i> WishList  Капсула мечты</h1>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="nav-main"><i class="fas fa-list-ul"></i> Список желаний</button>
+        <button class="nav-btn" id="nav-completed"><i class="fas fa-check-circle"></i> Выполненные</button>
+        <button class="nav-btn" id="nav-add"><i class="fas fa-plus-circle"></i> Добавить желание</button>
+        <div class="theme-selector">
+          <span><i class="fas fa-palette"></i></span>
+          <div class="theme-dot active" data-theme="light" title="Светлая"></div>
+          <div class="theme-dot" data-theme="dark" title="Тёмная"></div>
+          <div class="theme-dot" data-theme="ocean" title="Океан"></div>
+          <div class="theme-dot" data-theme="forest" title="Лес"></div>
+          <div class="theme-dot" data-theme="sunset" title="Закат"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Блок цитат -->
+    <div class="quote-panel">
+      <div class="quote-text"><i class="fas fa-quote-left"></i> <span id="quoteDisplay">Загрузка вдохновения...</span></div>
+      <button class="quote-btn" id="newQuoteBtn"><i class="fas fa-sync-alt"></i> Другая цитата</button>
+    </div>
+
+    <!-- Фильтры -->
+    <div id="filtersSection" class="filters-bar">
+      <div class="filter-group"><i class="fas fa-filter"></i><label>Статус:</label>
+        <select id="statusFilter">
+          <option value="all">Все</option>
+          <option value="active">Невыполненные</option>
+          <option value="completed">Выполненные</option>
+        </select>
+      </div>
+      <div class="filter-group"><i class="fas fa-flag"></i><label>Приоритет:</label>
+        <select id="priorityFilter">
+          <option value="all">Все</option>
+          <option value="urgent">Срочно 🔥</option>
+          <option value="someday">Когда-нибудь 🌿</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- динамический контент -->
+    <div id="dynamicContent"></div>
+  </div>
+
+  <!-- Подключаем основной модуль приложения -->
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
